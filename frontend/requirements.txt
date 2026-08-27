@@ -11,3 +11,8 @@ huggingface_hub==0.25.2
 # pydub still imports audioop unconditionally. audioop-lts is the
 # documented compatibility backport - see gradio-app/gradio#9696.
 audioop-lts==0.2.1; python_version >= "3.13"
+# A regression in newer Jinja2's LRUCache (a dict ends up as the cache
+# key, which isn't hashable) breaks gradio 4.44.0's template rendering
+# on first request - see pallets/jinja#2180. Pinning to a stable release
+# from gradio 4.44.0's own era, before this regression existed.
+jinja2==3.1.4
