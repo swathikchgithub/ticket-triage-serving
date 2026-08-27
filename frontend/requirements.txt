@@ -1,5 +1,11 @@
 gradio==4.44.0
 requests==2.32.3
+# huggingface_hub 1.0+ removed the already-deprecated HfFolder class that
+# gradio 4.44.0 still imports internally (gradio/oauth.py). Without this
+# pin, HF Spaces installs latest huggingface_hub by default and the
+# import fails - verified against the actual upstream issue before
+# applying, not guessed.
+huggingface_hub==0.25.2
 # Python 3.13 removed the stdlib audioop module (PEP 594); gradio pulls in
 # pydub transitively (even though this app has no audio components), and
 # pydub still imports audioop unconditionally. audioop-lts is the
