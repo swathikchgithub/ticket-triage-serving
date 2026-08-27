@@ -1,2 +1,7 @@
 gradio==4.44.0
 requests==2.32.3
+# Python 3.13 removed the stdlib audioop module (PEP 594); gradio pulls in
+# pydub transitively (even though this app has no audio components), and
+# pydub still imports audioop unconditionally. audioop-lts is the
+# documented compatibility backport - see gradio-app/gradio#9696.
+audioop-lts==0.2.1; python_version >= "3.13"
